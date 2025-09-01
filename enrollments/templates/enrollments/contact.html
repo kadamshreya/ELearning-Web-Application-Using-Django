@@ -1,0 +1,47 @@
+{% extends 'enrollments/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - MyLearning Platform{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light text-center">
+    <div class="container">
+        <h1 class="mb-3">Contact Us</h1>
+        <p class="lead mb-4">Have questions? Reach out to us and we'll get back to you as soon as possible.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <!-- Success message -->
+                {% if success %}
+                <div id="successAlert" class="alert alert-success text-center" role="alert">
+                    Thank you! Your message has been submitted successfully.
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Auto-hide success alert -->
+{% if success %}
+<script>
+    setTimeout(() => {
+        const alert = document.getElementById('successAlert');
+        if(alert) {
+            alert.style.display = 'none';
+        }
+    }, 3000);
+</script>
+{% endif %}
+{% endblock %}

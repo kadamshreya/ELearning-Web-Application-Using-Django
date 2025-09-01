@@ -1,0 +1,38 @@
+{% extends 'enrollments/base.html' %}
+{% load static %}
+{% block title %}About Us - MyLearning Platform{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light text-center">
+    <div class="container">
+        <h1 class="mb-3">About Us</h1>
+        <p class="lead mb-4">At MyLearning, we provide high-quality online IT courses that empower learners to build their careers. Our mission is to make learning accessible, flexible, and interactive for everyone.</p>
+        <a href="{% url 'course_list' %}" class="btn btn-primary btn-lg">Explore Courses</a>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 shadow-sm p-3">
+                    <h5 class="card-title">Our Mission</h5>
+                    <p class="card-text">To deliver top-notch IT education and empower students to achieve their career goals.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 shadow-sm p-3">
+                    <h5 class="card-title">Our Vision</h5>
+                    <p class="card-text">Become the leading online IT learning platform with real-world skill training.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 shadow-sm p-3">
+                    <h5 class="card-title">Our Values</h5>
+                    <p class="card-text">Quality education, mentorship, accessibility, and career growth.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

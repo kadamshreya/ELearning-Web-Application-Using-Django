@@ -1,0 +1,148 @@
+/* ===========================
+   General Styles & Smooth Scroll
+=========================== */
+html {
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+/* ===========================
+   Feature Cards
+=========================== */
+.feature-card {
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+}
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   Course Cards
+=========================== */
+.course-card {
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+}
+.course-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   Testimonial Cards
+=========================== */
+.testimonial-card {
+    background: #fff;
+    border-radius: 10px;
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 2rem;
+}
+.testimonial-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* ===========================
+   Buttons
+=========================== */
+.btn-primary {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    background: linear-gradient(90deg, #0056b3, #009ad6);
+    transform: scale(1.05);
+}
+
+/* ===========================
+   Carousel Captions
+=========================== */
+.carousel-caption {
+    animation: fadeInUp 1s forwards;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+.carousel-caption h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+.carousel-caption p {
+    font-size: 1.2rem;
+}
+
+/* ===========================
+   Counters
+=========================== */
+.counter {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #007bff;
+    animation: fadeInUp 1s forwards;
+}
+
+/* ===========================
+   Animations
+=========================== */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+   Footer
+=========================== */
+footer {
+    background: #111;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+
+/* ===========================
+   Newsletter Section
+=========================== */
+.newsletter input[type="email"] {
+    border-radius: 50px 0 0 50px;
+    padding: 0.8rem 1rem;
+    border: 1px solid #007bff;
+}
+.newsletter button {
+    border-radius: 0 50px 50px 0;
+    padding: 0.8rem 1.5rem;
+}
+
+/* ===========================
+   Responsive Tweaks
+=========================== */
+@media (max-width: 768px) {
+    .carousel-caption h1 {
+        font-size: 2rem;
+    }
+    .carousel-caption p {
+        font-size: 1rem;
+    }
+    .counter {
+        font-size: 2rem;
+    }
+}

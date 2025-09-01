@@ -1,0 +1,99 @@
+{% extends 'enrollments/base.html' %}
+{% load static %}
+
+{% block title %}IT Courses{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-center">Our IT Courses</h1>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card course-card shadow-sm h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <p class="card-text">{{ course.short_desc }}</p>
+                <div class="mt-auto d-flex justify-content-between">
+                    <!-- Know More Modal -->
+                    <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#modal{{ course.id }}">
+                        Know More
+                    </button>
+
+                    <!-- Enroll Modal -->
+                    <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#enrollModal{{ course.id }}">
+                        Enroll
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Know More Modal -->
+    <div class="modal fade" id="modal{{ course.id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ course.title }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>{{ course.full_desc }}</p>
+                    <p><strong>Duration:</strong> {{ course.duration }}</p>
+                    <p><strong>Industry:</strong> {{ course.industry }}</p>
+                    <p><strong>Expert:</strong> {{ course.expert }}</p>
+                    <p><strong>Price:</strong> ₹{{ course.price }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enroll Modal -->
+    <div class="modal fade" id="enrollModal{{ course.id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enroll in {{ course.title }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="post" action="{% url 'enroll_course' course.id %}">
+                        {% csrf_token %}
+                        <input type="text" name="name" class="form-control mb-2" placeholder="Name" required>
+                        <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+                        <input type="tel" name="phone" class="form-control mb-2" placeholder="Phone" pattern="[0-9]{10}" maxlength="10" required>
+                        <textarea name="message" class="form-control mb-2" placeholder="Message" rows="3"></textarea>
+                        <button type="submit" class="btn btn-primary w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+</div>
+
+<!-- Toast Notification -->
+{% if success_course_title %}
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+    <div id="enrollToast" class="toast align-items-center text-bg-success border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Successfully enrolled in {{ success_course_title }}!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        {% if success_course_title %}
+        var toastEl = document.getElementById('enrollToast');
+        var toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+        toast.show();
+        {% endif %}
+    });
+</script>
+
+{% endblock %}
